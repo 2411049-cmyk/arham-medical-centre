@@ -60,54 +60,107 @@ export default function Home() {
   }}
 >
 
-      {/* NAVIGATION BAR */}
+      
+{/* RESPONSIVE NAVIGATION BAR */}
 
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between">
+<header className="sticky top-0 z-50 border-b border-white/70 bg-white/90 shadow-sm backdrop-blur-xl">
 
-          <Link href="#home" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#087F73] text-xl font-bold text-white">
-              A
-            </div>
+  <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
 
-            <div>
-              <h1 className="text-xl font-bold tracking-wide text-[#123D40]">
-                ARHAM
-              </h1>
-              <p className="text-[10px] font-semibold tracking-[0.25em] text-slate-500">
-                MEDICAL CENTRE
-              </p>
-            </div>
-          </Link>
+    {/* LOGO */}
 
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-slate-600">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="transition hover:text-[#087F73]"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
+    <Link href="#home" className="flex shrink-0 items-center gap-2 sm:gap-3">
 
-          <Link
-            href="/book-appointment"
-            className="w-fit rounded-full bg-[#087F73] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#06665D]"
-          >
-            Book Appointment ↗
-          </Link>
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#087F73] text-xl font-bold text-white sm:h-12 sm:w-12 sm:text-2xl">
+        A
+      </div>
 
-        </div>
-      </header>
+      <div>
+        <h1 className="text-lg font-bold tracking-wide text-[#123D40] sm:text-xl">
+          ARHAM
+        </h1>
+
+        <p className="text-[8px] font-semibold tracking-[0.2em] text-slate-500 sm:text-[10px]">
+          MEDICAL CENTRE
+        </p>
+      </div>
+
+    </Link>
+
+    {/* DESKTOP NAVIGATION */}
+
+    <nav className="hidden items-center gap-4 whitespace-nowrap text-sm font-medium text-slate-600 lg:flex xl:gap-5">
+
+      {navigation.map((item) => (
+        <Link
+          key={item.name}
+          href={item.href}
+          className="transition hover:text-[#087F73]"
+        >
+          {item.name}
+        </Link>
+      ))}
+
+    </nav>
+
+    {/* DESKTOP APPOINTMENT BUTTON */}
+
+    <Link
+      href="/book-appointment"
+      className="hidden rounded-full bg-[#087F73] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#06665D] lg:inline-flex"
+    >
+      Book Appointment ↗
+    </Link>
+
+    {/* MOBILE MENU */}
+
+    <details className="relative lg:hidden">
+
+      <summary
+        aria-label="Open navigation menu"
+        className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-2xl text-[#123D40] shadow-sm [&::-webkit-details-marker]:hidden"
+      >
+        <span aria-hidden="true">☰</span>
+      </summary>
+
+      <div className="absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
+
+        <nav className="flex flex-col gap-1">
+
+          {navigation.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-[#F0F7F4] hover:text-[#087F73]"
+            >
+              {item.name}
+            </Link>
+          ))}
+
+        </nav>
+
+        <Link
+          href="/book-appointment"
+          className="mt-3 flex w-full items-center justify-center rounded-xl bg-[#087F73] px-4 py-3 text-sm font-semibold text-white"
+        >
+          Book Appointment ↗
+        </Link>
+
+      </div>
+
+    </details>
+
+  </div>
+
+</header>
+
 
       {/* HERO SECTION */}
 
       <section
-        id="home"
-        className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-28"
-      >
+  id="home"
+  className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:gap-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:py-24"
+>
 
         <div>
 
@@ -116,8 +169,7 @@ export default function Home() {
             WELCOME TO ARHAM MEDICAL CENTRE
           </div>
 
-          <h2 className="max-w-2xl text-5xl font-bold leading-tight tracking-tight text-[#173A40] md:text-6xl">
-            Healthcare,
+<h2 className="max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight text-[#173A40] sm:text-5xl lg:text-6xl">            Healthcare,
             <span className="block text-[#087F73]">
               centred around you.
             </span>
@@ -130,21 +182,23 @@ export default function Home() {
             appointment enquiries.
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+
 
             <Link
-              href="#appointment"
-              className="rounded-full bg-[#087F73] px-8 py-4 font-semibold text-white shadow-lg shadow-teal-900/10 transition hover:-translate-y-1 hover:bg-[#06665D]"
-            >
-              Enquire for Appointment ↗
-            </Link>
+  href="#services"
+  className="inline-flex w-full items-center justify-center rounded-full bg-[#087F73] px-6 py-4 font-semibold text-white shadow-lg shadow-teal-900/10 transition hover:bg-[#06665D] sm:w-auto sm:px-8"
+>
+  Explore Services
+</Link>
+
 
             <Link
-              href="#services"
-              className="rounded-full border border-slate-300 bg-white px-8 py-4 font-semibold text-[#173A40] transition hover:border-[#087F73] hover:text-[#087F73]"
-            >
-              Explore Services
-            </Link>
+  href="/book-appointment"
+  className="inline-flex w-full items-center justify-center rounded-full bg-[#087F73] px-6 py-4 font-semibold text-white shadow-lg shadow-teal-900/10 transition hover:bg-[#06665D] sm:w-auto sm:px-8"
+>
+  Book Appointment
+</Link>
 
           </div>
 
