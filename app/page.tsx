@@ -1,69 +1,669 @@
-import Image from "next/image";
+
+import Link from "next/link";
+
+const navigation = [
+  { name: "Home", href: "#home" },
+  { name: "About Us", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Packages", href: "#packages" },
+  { name: "Partnership", href: "#partnership" },
+  { name: "Contact", href: "#contact" },
+];
+
+const services = [
+  {
+    number: "01",
+    title: "Facilities",
+    description:
+      "Explore the facilities available at ARHAM Medical Centre.",
+    icon: "✳",
+  },
+  {
+    number: "02",
+    title: "Medical Services",
+    description:
+      "Discover the medical services offered by the centre.",
+    icon: "⌕",
+  },
+  {
+    number: "03",
+    title: "Health Packages",
+    description:
+      "Explore tailored and customised healthcare packages.",
+    icon: "◇",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-[#F7FAF9] text-[#172E35]">
+
+      {/* NAVIGATION BAR */}
+
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 lg:flex-row lg:items-center lg:justify-between">
+
+          <Link href="#home" className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#087F73] text-xl font-bold text-white">
+              A
+            </div>
+
+            <div>
+              <h1 className="text-xl font-bold tracking-wide text-[#123D40]">
+                ARHAM
+              </h1>
+              <p className="text-[10px] font-semibold tracking-[0.25em] text-slate-500">
+                MEDICAL CENTRE
+              </p>
+            </div>
+          </Link>
+
+          <nav className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-slate-600">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="transition hover:text-[#087F73]"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+
+          <Link
+            href="#appointment"
+            className="w-fit rounded-full bg-[#087F73] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#06665D]"
+          >
+            Book Appointment ↗
+          </Link>
+
+        </div>
+      </header>
+
+      {/* HERO SECTION */}
+
+      <section
+        id="home"
+        className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-28"
+      >
+
+        <div>
+
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#B7DFD6] bg-white px-4 py-2 text-xs font-semibold tracking-widest text-[#087F73]">
+            <span className="h-2 w-2 rounded-full bg-[#087F73]" />
+            WELCOME TO ARHAM MEDICAL CENTRE
+          </div>
+
+          <h2 className="max-w-2xl text-5xl font-bold leading-tight tracking-tight text-[#173A40] md:text-6xl">
+            Healthcare,
+            <span className="block text-[#087F73]">
+              centred around you.
+            </span>
+          </h2>
+
+          <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
+            Discover our facilities, medical services and
+            customised healthcare packages. Connect with
+            ARHAM Medical Centre for information and
+            appointment enquiries.
           </p>
+
+          <div className="mt-9 flex flex-wrap gap-4">
+
+            <Link
+              href="#appointment"
+              className="rounded-full bg-[#087F73] px-8 py-4 font-semibold text-white shadow-lg shadow-teal-900/10 transition hover:-translate-y-1 hover:bg-[#06665D]"
+            >
+              Enquire for Appointment ↗
+            </Link>
+
+            <Link
+              href="#services"
+              className="rounded-full border border-slate-300 bg-white px-8 py-4 font-semibold text-[#173A40] transition hover:border-[#087F73] hover:text-[#087F73]"
+            >
+              Explore Services
+            </Link>
+
+          </div>
+
+          <p className="mt-8 text-sm text-slate-500">
+            Facilities • Services • Healthcare Packages
+          </p>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* HERO VISUAL */}
+
+        <div className="relative">
+
+          <div className="absolute -right-5 -top-5 h-40 w-40 rounded-full bg-[#B8E3D7] blur-3xl" />
+
+          <div className="relative overflow-hidden rounded-[2rem] bg-[#DCEFE9] p-8 md:p-12">
+
+            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border-[35px] border-white/40" />
+
+            <div className="relative rounded-3xl bg-white p-8 shadow-xl shadow-teal-900/10">
+
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold tracking-wider text-[#087F73]">
+                  ARHAM
+                </span>
+                <span className="rounded-full bg-[#E3F3EE] px-3 py-1 text-xs font-semibold text-[#087F73]">
+                  MEDICAL CENTRE
+                </span>
+              </div>
+
+              <div className="my-10 flex items-center justify-center">
+
+                <div className="flex h-40 w-40 items-center justify-center rounded-full bg-[#E0F2EC]">
+
+                  <div className="flex h-28 w-28 items-center justify-center rounded-full bg-[#087F73] text-7xl font-light text-white">
+                    +
+                  </div>
+
+                </div>
+
+              </div>
+
+              <h3 className="text-center text-2xl font-bold text-[#173A40]">
+                Your Healthcare Connection
+              </h3>
+
+              <p className="mt-3 text-center text-sm leading-6 text-slate-500">
+                Explore information, services and ways to connect
+                with ARHAM Medical Centre.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-3">
+
+                <div className="rounded-xl bg-[#F1F7F5] p-4 text-center">
+                  <p className="text-sm font-bold text-[#087F73]">
+                    Facilities
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Explore
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#F1F7F5] p-4 text-center">
+                  <p className="text-sm font-bold text-[#087F73]">
+                    Packages
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Discover
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
-      </main>
-    </div>
+
+      </section>
+
+      {/* ABOUT SECTION */}
+
+      <section id="about" className="bg-white px-6 py-24">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+
+            <div>
+              <p className="font-semibold tracking-widest text-[#087F73]">
+                GET TO KNOW US
+              </p>
+
+              <h2 className="mt-4 text-4xl font-bold leading-tight text-[#173A40]">
+                About ARHAM Medical Centre
+              </h2>
+
+              <p className="mt-6 leading-8 text-slate-600">
+                ARHAM Medical Centre brings information about
+                its facilities, services and healthcare offerings
+                together in one place.
+
+                The centre's official introduction, background
+                and approach will be presented here.
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+
+              <div className="rounded-2xl bg-[#F1F7F5] p-8">
+                <h3 className="text-2xl font-bold text-[#087F73]">
+                  Our Vision
+                </h3>
+
+                <p className="mt-4 leading-7 text-slate-600">
+                  The official vision statement of ARHAM
+                  Medical Centre will be added here.
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-[#E5F1ED] p-8">
+                <h3 className="text-2xl font-bold text-[#087F73]">
+                  Our Mission
+                </h3>
+
+                <p className="mt-4 leading-7 text-slate-600">
+                  The official mission statement of ARHAM
+                  Medical Centre will be added here.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* SERVICES SECTION */}
+
+      <section id="services" className="px-6 py-24">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mx-auto max-w-2xl text-center">
+
+            <p className="font-semibold tracking-widest text-[#087F73]">
+              WHAT WE OFFER
+            </p>
+
+            <h2 className="mt-4 text-4xl font-bold text-[#173A40]">
+              Facilities & Services
+            </h2>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              Explore the facilities, services and healthcare
+              options available at ARHAM Medical Centre.
+            </p>
+
+          </div>
+
+          <div className="mt-14 grid gap-7 md:grid-cols-3">
+
+            {services.map((service) => (
+
+              <div
+                key={service.number}
+                className="group rounded-3xl border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#087F73] hover:shadow-xl hover:shadow-teal-900/5"
+              >
+
+                <div className="flex items-center justify-between">
+
+                  <span className="text-sm font-semibold text-slate-400">
+                    {service.number}
+                  </span>
+
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5F3EF] text-3xl text-[#087F73]">
+                    {service.icon}
+                  </span>
+
+                </div>
+
+                <h3 className="mt-8 text-2xl font-bold text-[#173A40]">
+                  {service.title}
+                </h3>
+
+                <p className="mt-4 leading-7 text-slate-600">
+                  {service.description}
+                </p>
+
+                <Link
+                  href="#contact"
+                  className="mt-8 inline-block font-semibold text-[#087F73] transition group-hover:translate-x-1"
+                >
+                  Enquire Now →
+                </Link>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* PACKAGES SECTION */}
+
+      <section id="packages" className="bg-[#E8F3EF] px-6 py-24">
+
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
+
+          <div>
+
+            <p className="font-semibold tracking-widest text-[#087F73]">
+              HEALTHCARE OPTIONS
+            </p>
+
+            <h2 className="mt-4 text-4xl font-bold leading-tight text-[#173A40]">
+              Tailored & Customised Packages
+            </h2>
+
+            <p className="mt-6 max-w-xl leading-8 text-slate-600">
+              Explore healthcare packages and options
+              designed around the requirements and offerings
+              of ARHAM Medical Centre.
+            </p>
+
+            <Link
+              href="#contact"
+              className="mt-8 inline-block rounded-full bg-[#087F73] px-8 py-4 font-semibold text-white transition hover:bg-[#06665D]"
+            >
+              Enquire About Packages ↗
+            </Link>
+
+          </div>
+
+          <div className="rounded-3xl bg-white p-8 shadow-sm md:p-12">
+
+            <div className="flex items-center justify-between border-b border-slate-100 pb-6">
+              <h3 className="text-xl font-bold text-[#173A40]">
+                Healthcare Packages
+              </h3>
+              <span className="text-3xl text-[#087F73]">◇</span>
+            </div>
+
+            <div className="space-y-5 pt-7">
+
+              <div className="rounded-xl bg-[#F3F8F6] p-5">
+                <h4 className="font-bold text-[#173A40]">
+                  Tailored Packages
+                </h4>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Details of tailored packages will be added
+                  after client approval.
+                </p>
+              </div>
+
+              <div className="rounded-xl bg-[#F3F8F6] p-5">
+                <h4 className="font-bold text-[#173A40]">
+                  Customised Packages
+                </h4>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Approved package details and pricing will
+                  be displayed here.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* PARTNERSHIP AND CORPORATE WELLNESS */}
+
+      <section id="partnership" className="bg-white px-6 py-24">
+
+        <div className="mx-auto max-w-7xl text-center">
+
+          <p className="font-semibold tracking-widest text-[#087F73]">
+            WORK WITH US
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-[#173A40]">
+            Building Healthcare Partnerships
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-600">
+            Learn about partnership opportunities, affiliated
+            centres and corporate health and wellness initiatives.
+          </p>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+
+            {[
+              {
+                title: "Affiliated Centres",
+                description: "Discover our affiliated centre network.",
+              },
+              {
+                title: "Partnership",
+                description: "Learn about partnership opportunities and benefits.",
+              },
+              {
+                title: "Corporate Wellness",
+                description: "Explore corporate health and wellness programmes.",
+              },
+            ].map((item) => (
+
+              <div
+                key={item.title}
+                className="rounded-2xl bg-[#F1F7F5] p-8 text-left"
+              >
+
+                <h3 className="text-xl font-bold text-[#173A40]">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 leading-7 text-slate-600">
+                  {item.description}
+                </p>
+
+                <Link
+                  href="#contact"
+                  className="mt-6 inline-block font-semibold text-[#087F73]"
+                >
+                  Know More →
+                </Link>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* APPOINTMENT SECTION */}
+
+      <section id="appointment" className="px-6 py-20">
+
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#123F42] px-8 py-14 text-white md:px-16 md:py-20">
+
+          <div className="grid gap-8 md:grid-cols-2 md:items-center">
+
+            <div>
+
+              <p className="font-semibold tracking-widest text-[#A5DED0]">
+                CONNECT WITH US
+              </p>
+
+              <h2 className="mt-4 text-4xl font-bold leading-tight">
+                Looking to book an appointment?
+              </h2>
+
+              <p className="mt-5 leading-8 text-slate-200">
+                Contact ARHAM Medical Centre for appointment
+                enquiries and further information.
+              </p>
+
+            </div>
+
+            <div className="md:text-right">
+
+              <Link
+                href="#contact"
+                className="inline-block rounded-full bg-white px-9 py-4 font-bold text-[#087F73] transition hover:bg-[#E5F3EF]"
+              >
+                Make an Enquiry ↗
+              </Link>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* TESTIMONIALS AND BLOGS */}
+
+      <section className="bg-white px-6 py-24">
+
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
+
+          <div className="rounded-3xl bg-[#F1F7F5] p-9">
+
+            <p className="font-semibold tracking-widest text-[#087F73]">
+              CLIENT EXPERIENCES
+            </p>
+
+            <h2 className="mt-4 text-3xl font-bold text-[#173A40]">
+              Clients & Testimonials
+            </h2>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              Approved client feedback and testimonials
+              will be presented in this section.
+            </p>
+
+          </div>
+
+          <div id="blogs" className="rounded-3xl bg-[#E8F3EF] p-9">
+
+            <p className="font-semibold tracking-widest text-[#087F73]">
+              LATEST UPDATES
+            </p>
+
+            <h2 className="mt-4 text-3xl font-bold text-[#173A40]">
+              Our Blogs
+            </h2>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              Read healthcare articles, updates and
+              information published by ARHAM Medical Centre.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* CONTACT SECTION */}
+
+      <section id="contact" className="bg-[#F7FAF9] px-6 py-24">
+
+        <div className="mx-auto max-w-7xl text-center">
+
+          <p className="font-semibold tracking-widest text-[#087F73]">
+            GET IN TOUCH
+          </p>
+
+          <h2 className="mt-4 text-4xl font-bold text-[#173A40]">
+            Contact ARHAM Medical Centre
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-600">
+            Have an enquiry regarding services, packages,
+            appointments, partnerships or careers?
+            Connect with our team.
+          </p>
+
+          <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-8">
+
+            <h3 className="text-xl font-bold text-[#173A40]">
+              How can we help you?
+            </h3>
+
+            <p className="mt-4 text-slate-600">
+              Official contact details and enquiry form
+              will be added after receiving them from the client.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* FOOTER */}
+
+      <footer className="bg-[#102F35] px-6 py-14 text-white">
+
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+
+          <div>
+
+            <h2 className="text-2xl font-bold tracking-wider">
+              ARHAM
+            </h2>
+
+            <p className="mt-2 text-xs tracking-[0.25em] text-[#A5DED0]">
+              MEDICAL CENTRE
+            </p>
+
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
+              Explore our facilities, services, healthcare
+              packages and opportunities to connect.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h3 className="font-bold">Quick Links</h3>
+
+            <div className="mt-5 grid grid-cols-2 gap-4 text-sm text-slate-300">
+
+              <Link href="#about" className="hover:text-white">About Us</Link>
+              <Link href="#services" className="hover:text-white">Services</Link>
+              <Link href="#packages" className="hover:text-white">Packages</Link>
+              <Link href="#partnership" className="hover:text-white">Partnership</Link>
+              <Link href="#blogs" className="hover:text-white">Blogs</Link>
+              <Link href="#contact" className="hover:text-white">Contact</Link>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <h3 className="font-bold">Connect With Us</h3>
+
+            <div className="mt-5 flex flex-wrap gap-3 text-sm text-slate-300">
+
+              <span>YouTube</span>
+              <span>Facebook</span>
+              <span>LinkedIn</span>
+              <span>Instagram</span>
+              <span>X</span>
+
+            </div>
+
+            <div className="mt-7">
+              <Link
+                href="#appointment"
+                className="inline-block rounded-full bg-[#087F73] px-6 py-3 font-semibold text-white hover:bg-[#06665D]"
+              >
+                Appointment Enquiry
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-7 text-center text-xs text-slate-400">
+          © {new Date().getFullYear()} ARHAM Medical Centre. All rights reserved.
+        </div>
+
+      </footer>
+
+    </main>
   );
 }
