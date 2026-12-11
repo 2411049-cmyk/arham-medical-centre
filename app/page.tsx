@@ -71,7 +71,7 @@ export default function Home() {
           </nav>
 
           <Link
-            href="#appointment"
+            href="/book-appointment"
             className="w-fit rounded-full bg-[#087F73] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#06665D]"
           >
             Book Appointment ↗
@@ -659,7 +659,7 @@ export default function Home() {
         </div>
 
         <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-7 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} ARHAM Medical Centre. All rights reserved.
+         © 2026 ARHAM Medical Centre. All rights reserved.
         </div>
 
       </footer>
