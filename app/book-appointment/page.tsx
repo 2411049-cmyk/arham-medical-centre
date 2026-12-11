@@ -19,11 +19,33 @@ export default function BookAppointment() {
     "text-sm font-semibold text-slate-700";
 
   return (
-    <main className="min-h-screen bg-[#F5F9F7] text-slate-800">
+    <main
+  className="min-h-screen text-slate-800"
+  style={{
+    backgroundImage: `
+      radial-gradient(
+        circle at 10% 15%,
+        rgba(13, 148, 136, 0.16),
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 90% 75%,
+        rgba(59, 130, 246, 0.12),
+        transparent 32%
+      ),
+      linear-gradient(
+        135deg,
+        #EAF5F0 0%,
+        #F8FBFA 48%,
+        #EDF3F9 100%
+      )
+    `,
+  }}
+>
 
       {/* HEADER */}
 
-      <header className="border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-50 border-b border-white/70 bg-white/75 shadow-sm backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
           <Link href="/" className="flex items-center gap-3">
@@ -78,7 +100,7 @@ export default function BookAppointment() {
 
       <section className="mx-auto max-w-4xl px-5 pb-20">
 
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/50">
+        <div className="overflow-hidden rounded-[28px] border border-white/90 bg-white shadow-2xl shadow-teal-900/10 ring-1 ring-slate-200/50">
 
           <div className="bg-[#123F42] px-7 py-6 text-white md:px-10">
 
@@ -101,9 +123,9 @@ export default function BookAppointment() {
 
             <div>
 
-              <div className="mb-6">
+              <div className="mb-6 rounded-xl bg-[#F0F7F4] px-5 py-4">
                 <h3 className="text-lg font-bold text-[#173A40]">
-                  01. Patient Information
+                  Patient Information
                 </h3>
 
                 <p className="mt-1 text-sm text-slate-500">
@@ -210,9 +232,9 @@ export default function BookAppointment() {
 
             <div>
 
-              <div className="mb-6">
+              <div className="mb-6 rounded-xl bg-[#F0F7F4] px-5 py-4">
                 <h3 className="text-lg font-bold text-[#173A40]">
-                  02. Appointment Information
+                Appointment Information
                 </h3>
 
                 <p className="mt-1 text-sm text-slate-500">
@@ -331,13 +353,15 @@ export default function BookAppointment() {
 
             <div>
 
-              <h3 className="text-lg font-bold text-[#173A40]">
-                03. Additional Information
-              </h3>
+              <div className="mb-6 rounded-xl bg-[#F0F7F4] px-5 py-4">
+                <h3 className="text-lg font-bold text-[#173A40]">
+                  Additional Information
+                </h3>
 
-              <p className="mt-1 text-sm text-slate-500">
-                Optional information related to scheduling.
-              </p>
+                <p className="mt-1 text-sm text-slate-500">
+                  Optional information related to scheduling.
+                </p>
+              </div>
 
               <textarea
                 name="message"

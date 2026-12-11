@@ -36,7 +36,29 @@ const services = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F7FAF9] text-[#172E35]">
+    <main
+  className="min-h-screen text-[#172E35]"
+  style={{
+    backgroundImage: `
+      radial-gradient(
+        circle at 10% 15%,
+        rgba(13, 148, 136, 0.16),
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 90% 75%,
+        rgba(59, 130, 246, 0.12),
+        transparent 32%
+      ),
+      linear-gradient(
+        135deg,
+        #EAF5F0 0%,
+        #F8FBFA 48%,
+        #EDF3F9 100%
+      )
+    `,
+  }}
+>
 
       {/* NAVIGATION BAR */}
 
@@ -206,7 +228,10 @@ export default function Home() {
 
       {/* ABOUT SECTION */}
 
-      <section id="about" className="bg-white px-6 py-24">
+      <section
+  id="about"
+  className="bg-white/45 backdrop-blur-sm px-6 py-24"
+>
 
         <div className="mx-auto max-w-7xl">
 
@@ -334,7 +359,10 @@ export default function Home() {
 
       {/* PACKAGES SECTION */}
 
-      <section id="packages" className="bg-[#E8F3EF] px-6 py-24">
+      <section
+  id="packages"
+  className="bg-white/30 backdrop-blur-sm px-6 py-24"
+>
 
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
 
@@ -404,7 +432,10 @@ export default function Home() {
 
       {/* PARTNERSHIP AND CORPORATE WELLNESS */}
 
-      <section id="partnership" className="bg-white px-6 py-24">
+      <section
+  id="partnership"
+  className="bg-white/40 backdrop-blur-sm px-6 py-24"
+>
 
         <div className="mx-auto max-w-7xl text-center">
 
@@ -512,7 +543,7 @@ export default function Home() {
 
       {/* TESTIMONIALS AND BLOGS */}
 
-      <section className="bg-white px-6 py-24">
+      <section className="bg-white/40 backdrop-blur-sm px-6 py-24">
 
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
 
@@ -556,7 +587,10 @@ export default function Home() {
 
       {/* CONTACT SECTION */}
 
-      <section id="contact" className="bg-[#F7FAF9] px-6 py-24">
+      <section
+  id="contact"
+  className="bg-white/25 backdrop-blur-sm px-6 py-24"
+>
 
         <div className="mx-auto max-w-7xl text-center">
 
